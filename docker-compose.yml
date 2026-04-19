@@ -8,8 +8,6 @@ services:
       POSTGRES_DB: car_db
     ports:
       - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin -d car_db"]
       interval: 5s
@@ -53,9 +51,6 @@ services:
       - api
     networks:
       - recommendation-network
-
-volumes:
-  pgdata:
 
 networks:
   recommendation-network:
